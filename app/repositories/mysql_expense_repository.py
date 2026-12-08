@@ -1,4 +1,3 @@
-
 from app.config.database_connection import DatabaseConnection
 from app.models.expense import Expense
 from app.models.category import Category
