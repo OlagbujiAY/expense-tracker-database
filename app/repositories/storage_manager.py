@@ -1,6 +1,4 @@
-
 from app.repositories.file_repository import FileRepository
-
 
 class StorageManager:
     def __init__(self, storage_type="file"):
