@@ -5,11 +5,10 @@ from app.repositories.mysql_expense_repository import (
     MySQLExpenseRepository
 )
 
-
 def test_save_and_retrieve_expense():
     repository = MySQLExpenseRepository()
 
-    # Record existing IDs so we can identify our test record.
+    # Record all the existing IDs so we can identify our test record.
     existing_ids = {
         item["id"] for item in repository.get_all_expenses()
     }
