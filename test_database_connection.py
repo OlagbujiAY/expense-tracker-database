@@ -1,6 +1,5 @@
 from app.config.database_connection import DatabaseConnection
 
-
 def test_database_connection():
     database = DatabaseConnection()
 
