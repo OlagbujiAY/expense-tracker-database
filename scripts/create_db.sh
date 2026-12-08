@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 echo "Creating Expense Tracker database..."
