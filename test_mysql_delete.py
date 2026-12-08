@@ -5,7 +5,6 @@ from app.repositories.mysql_expense_repository import (
     MySQLExpenseRepository
 )
 
-
 def test_delete_expense():
     repository = MySQLExpenseRepository()
 
