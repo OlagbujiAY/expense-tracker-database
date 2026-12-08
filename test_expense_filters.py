@@ -1,21 +1,18 @@
-
 from app.models.expense import Expense
 from app.models.category import Category
 from app.services.expense_service import ExpenseService
-
 # Create categories
 food = Category("Food", "Expenses related to meals")
 transport = Category("Transport", "Transportation expenses")
 education = Category("Education", "Educational expenses")
 
-# Create expense service
+# Create an expense service
 expense_service = ExpenseService()
 
-# Add expenses
+# Add all the expenses
 expense_service.add_expense(
     Expense(5000, food, "2026-12-01")
 )
-
 expense_service.add_expense(
     Expense(2000, transport, "2026-12-03")
 )
@@ -23,7 +20,6 @@ expense_service.add_expense(
 expense_service.add_expense(
     Expense(3000, food, "2026-12-05")
 )
-
 expense_service.add_expense(
     Expense(10000, education, "2026-12-07")
 )
