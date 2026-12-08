@@ -1,6 +1,4 @@
-
 from datetime import date
-
 
 class Expense:
     def __init__(self, amount, category, expense_date=None):
