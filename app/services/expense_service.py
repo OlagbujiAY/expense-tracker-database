@@ -1,6 +1,4 @@
-
 from datetime import date
-
 
 class ExpenseService:
     def __init__(self, repository=None):
