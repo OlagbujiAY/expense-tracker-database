@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 echo "WARNING: This will delete the Expense Tracker database."
