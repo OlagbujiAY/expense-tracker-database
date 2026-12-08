@@ -1,10 +1,7 @@
-
 import json
 from pathlib import Path
-
 from app.models.expense import Expense
 from app.models.category import Category
-
 
 class FileRepository:
     def __init__(self):
@@ -21,7 +18,6 @@ class FileRepository:
                 "description": expense.category.description,
                 "date": str(expense.expense_date)
             })
-
         with open(self.file_path, "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
 
@@ -41,7 +37,6 @@ class FileRepository:
                 item["category"],
                 item["description"]
             )
-
             expense = Expense(
                 item["amount"],
                 category,
