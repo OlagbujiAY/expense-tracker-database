@@ -10,7 +10,7 @@ class StorageManager:
         self.file_repository = None
         self.database_repository = None
 
-        # Track expenses already saved to MySQL.
+        # Track all expenses already saved to MySQL.
         self.saved_expense_ids = set()
 
         if self.storage_type == "file":
