@@ -6,13 +6,13 @@ from app.models.expense import Expense
 from app.models.category import Category
 
 
+
 def test_load_expenses_as_objects():
     repository = MySQLExpenseRepository()
 
     expenses = repository.load_expenses()
 
     assert isinstance(expenses, list)
-
     for expense in expenses:
         assert isinstance(expense, Expense)
         assert isinstance(expense.category, Category)
