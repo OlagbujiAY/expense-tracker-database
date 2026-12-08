@@ -1,14 +1,11 @@
-
 from app.models.expense import Expense
 from app.models.category import Category
 from app.repositories.file_repository import FileRepository
 from app.services.expense_service import ExpenseService
 
-
 def test_service_saves_and_loads_expenses(tmp_path):
     repository = FileRepository()
     repository.file_path = tmp_path / "expenses.json"
-
     food = Category("Food", "Expenses related to meals")
     transport = Category("Transport", "Transportation expenses")
 
@@ -24,7 +21,6 @@ def test_service_saves_and_loads_expenses(tmp_path):
 
     # Create a new service to test loading from the saved file
     new_service = ExpenseService(repository)
-
     loaded_expenses = new_service.get_all_expenses()
 
     assert len(loaded_expenses) == 2
