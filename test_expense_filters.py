@@ -1,9 +1,8 @@
-
 from datetime import date
-
 from app.models.expense import Expense
 from app.models.category import Category
 from app.services.expense_service import ExpenseService
+
 
 
 def create_expense_service():
@@ -19,7 +18,6 @@ def create_expense_service():
     expense_service.add_expense(Expense(10000, education, "2026-12-07"))
 
     return expense_service
-
 
 def test_filter_by_category():
     expense_service = create_expense_service()
