@@ -1,4 +1,4 @@
-
+from datetime import date
 class ExpenseService:
     def __init__(self, repository=None):
         self.repository = repository
@@ -25,6 +25,13 @@ class ExpenseService:
         ]
 
     def filter_by_date_range(self, start_date, end_date):
+
+        if isinstance(start_date, str):
+            start_date = date.fromisoformat(start_date)
+
+        if isinstance(end_date, str):
+            end_date = date.fromisoformat(end_date)
+
         return [
             expense for expense in self.expenses
             if start_date <= expense.expense_date <= end_date

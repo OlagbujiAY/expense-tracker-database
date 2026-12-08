@@ -4,31 +4,36 @@ from app.models.category import Category
 from app.services.expense_service import ExpenseService
 from app.repositories.storage_manager import StorageManager
 
-# Select file storage
-storage_manager = StorageManager("file")
 
-# Connect storage manager to expense service
-expense_service = ExpenseService(storage_manager)
+def test_storage_manager_file_storage(tmp_path):
+    storage = StorageManager("file")
 
-# Create a category
-food = Category("Food", "Expenses related to meals")
+    # Use a temporary JSON file to protect real expense data
+    storage.file_repository.file_path = tmp_path / "expenses.json"
 
-# Create an expense
-expense1 = Expense(5000, food, "2026-12-07")
+    service = ExpenseService(storage)
 
-# Add expense
-expense_service.add_expense(expense1)
+    food = Category("Food", "Expenses related to meals")
+    expense = Expense(5000, food, "2026-12-07")
 
-# Save expense
-expense_service.save_expenses()
+    service.add_expense(expense)
+    service.save_expenses()
 
-# Load expenses through a new service
-new_service = ExpenseService(storage_manager)
+    # Load the saved expense through a new service
+    new_service = ExpenseService(storage)
 
-# Display loaded expenses
-print("\nEXPENSES LOADED THROUGH STORAGE MANAGER")
+    expenses = new_service.get_all_expenses()
 
-for expense in new_service.get_all_expenses():
-    print(expense)
+    assert len(expenses) == 1
+    assert expenses[0].amount == 5000
+    assert expenses[0].category.name == "Food"
+    assert new_service.get_total_expenses() == 5000
 
-print("\nTotal expenses:", new_service.get_total_expenses())
+
+def test_storage_manager_invalid_storage_type():
+    try:
+        StorageManager("invalid")
+    except ValueError:
+        assert True
+    else:
+        assert False, "Expected ValueError for invalid storage type"
