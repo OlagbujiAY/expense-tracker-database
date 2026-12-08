@@ -1,4 +1,3 @@
-
 from app.models.expense import Expense
 from app.models.category import Category
 from app.repositories.file_repository import FileRepository
@@ -13,20 +12,17 @@ expense2 = Expense(2000, transport, "2026-12-07")
 
 # Create the repository
 repository = FileRepository()
-
 # Save expenses
 repository.save_expenses([expense1, expense2])
 
-# Load expenses
+# Load allexpenses
 loaded_expenses = repository.load_expenses()
-
-# Display loaded expenses
+# Display all the loaded expenses
 print("\nLOADED EXPENSES")
 
 for expense in loaded_expenses:
     print(expense)
 
-# Display total loaded expenses
+# Display the total loaded expenses
 total = sum(expense.amount for expense in loaded_expenses)
-
 print("\nTotal loaded expenses:", total)
