@@ -1,7 +1,5 @@
-
 from app.models.expense import Expense
 from app.models.category import Category
-
 
 def test_expense_creation():
     food = Category("Food", "Expenses related to meals")
