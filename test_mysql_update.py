@@ -6,7 +6,6 @@ from app.repositories.mysql_expense_repository import (
 from app.models.expense import Expense
 from app.models.category import Category
 
-
 def test_update_expense():
     repository = MySQLExpenseRepository()
 
