@@ -21,7 +21,7 @@ class FileRepository:
         with open(self.file_path, "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
 
-        print("Expenses saved successfully!")
+
 
     def load_expenses(self):
         if not self.file_path.exists():

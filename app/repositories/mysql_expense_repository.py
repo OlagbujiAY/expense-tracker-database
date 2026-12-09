@@ -60,6 +60,9 @@ class MySQLExpenseRepository:
             cursor.execute(query, values)
             connection.commit()
 
+            # Store the actual MySQL ID in the expense object.
+            expense.id = cursor.lastrowid
+
             print("Expense saved to MySQL successfully!")
             return True
 
@@ -122,7 +125,6 @@ class MySQLExpenseRepository:
         expenses = []
 
         for row in rows:
-
             category = Category(
                 name=row["category"],
                 description=row["category_description"] or ""
@@ -134,10 +136,12 @@ class MySQLExpenseRepository:
                 expense_date=row["expense_date"]
             )
 
+            # Preserve the original MySQL record ID.
+            expense.id = row["id"]
+
             expenses.append(expense)
 
         return expenses
-
     def delete_expense(self, expense_id):
 
         connection = self.database.connect()

@@ -28,3 +28,6 @@ Thumbs.db
 
 # Local expense data
 data/expenses.json
+
+# Exported expense records
+exports/
